@@ -59,7 +59,8 @@ App settings are centralized in config.go:
 - Name: Go Panel
 - Version: 1.0.0
 - Tagline: Routes and views starter
-- BaseURL: http://localhost:8080
+- BaseURL: http://localhost:8081
+- Port: 8081
 - DatabasePath: app/db/app.db
 - Environment: development
 - SupportEmail: support@example.com
@@ -72,7 +73,7 @@ index.go:
 - Parses templates from app/views/*.html
 - Registers all routes via routes.Register(...)
 - Serves static assets at /assets/
-- Starts HTTP server on :8080
+- Starts HTTP server using appConfig.Port (defaults to 8080 if empty)
 
 ### 2. Public Routing (Database-Driven)
 
@@ -184,6 +185,11 @@ app.css includes:
 
 ## Development
 
+Important:
+- Run the package, not a single file.
+- Use go run . (correct)
+- Do not use go run index.go (this causes undefined symbols from other files).
+
 ### Run normally
 
 ```bash
@@ -225,26 +231,44 @@ Admin:
 
 ## Common Issues
 
-### 1. Port 8080 already in use
+### 1. Port already in use
 
 Symptom:
-- listen tcp :8080: bind: Only one usage of each socket address...
+- listen tcp :PORT: bind: address already in use
 
-Fix (PowerShell):
+Fix (PowerShell, example for 8081):
 
 ```powershell
-$conn = Get-NetTCPConnection -LocalPort 8080 -State Listen -ErrorAction SilentlyContinue | Select-Object -First 1
+$conn = Get-NetTCPConnection -LocalPort 8081 -State Listen -ErrorAction SilentlyContinue | Select-Object -First 1
 if ($conn) { Stop-Process -Id $conn.OwningProcess -Force }
 ```
 
-### 2. Login button appears stuck/loading
+Fix (Linux, example for 8081):
+
+```bash
+fuser -k 8081/tcp
+```
+
+### 2. Running go run index.go fails
+
+Symptom:
+- undefined: runWatcher
+- undefined: appConfig
+
+Cause:
+- go run index.go compiles only index.go and excludes other files in package main.
+
+Fix:
+- Use go run .
+
+### 3. Login button appears stuck/loading
 
 If browser cached older JS, hard refresh:
 - Ctrl+F5
 
 Also verify /assets/js/app.js returns 200.
 
-### 3. Database schema mismatch errors
+### 4. Database schema mismatch errors
 
 If older DB exists, current code applies migration guards.
 If needed, back up and remove DB:
