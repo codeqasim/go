@@ -23,6 +23,7 @@ type AppSettings struct {
 	Version      string
 	Tagline      string
 	BaseURL      string
+	Port         string
 	DatabasePath string
 	Environment  string
 	SupportEmail string

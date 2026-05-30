@@ -7,6 +7,7 @@ import (
 	"os"
 	"path/filepath"
 	"strconv"
+	"strings"
 	"time"
 
 	"goapp/app/routes"
@@ -30,8 +31,18 @@ func runServer() {
 
 	mux.Handle("/assets/", http.StripPrefix("/assets/", http.FileServer(http.Dir("assets"))))
 
-	log.Println("Go app running on http://localhost:8080")
-	if err := http.ListenAndServe(":8080", mux); err != nil {
+	port := strings.TrimSpace(appConfig.Port)
+	if port == "" {
+		port = "8080"
+	}
+
+	listenAddr := port
+	if !strings.HasPrefix(listenAddr, ":") {
+		listenAddr = ":" + listenAddr
+	}
+
+	log.Println("Go app running on", strings.TrimSpace(appConfig.BaseURL))
+	if err := http.ListenAndServe(listenAddr, mux); err != nil {
 		log.Fatal(err)
 	}
 }
