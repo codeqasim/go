@@ -1,0 +1,52 @@
+/* Global app styles loaded from /assets/css/app.css */
+
+:root {
+  --app-bg: #f1f5f9;
+  --app-text: #0f172a;
+}
+
+body {
+  background-color: var(--app-bg);
+  color: var(--app-text);
+}
+
+html.is-changing .transition-fade {
+  opacity: 1;
+}
+
+html.is-animating .transition-fade {
+  opacity: 0;
+  transform: translateY(8px);
+}
+
+.transition-fade {
+  transition: opacity 220ms ease, transform 220ms ease;
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.btn-loading {
+  cursor: wait;
+  opacity: 0.9;
+}
+
+.btn-loading .btn-loading-content {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.btn-loading .btn-loading-spinner {
+  width: 0.9rem;
+  height: 0.9rem;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  border-radius: 999px;
+  animation: btn-spin 0.75s linear infinite;
+}
+
+@keyframes btn-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}

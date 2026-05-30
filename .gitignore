@@ -1,0 +1,9 @@
+# Runtime artifacts
+cookies.txt
+
+# Watcher build output
+.tmp/
+app/.tmp/
+
+# Local SQLite data
+app/db/*.db

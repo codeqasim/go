@@ -1,0 +1,32 @@
+{{define "header"}}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{if .Title}}{{.Title}}{{else}}{{.AppName}}{{end}}</title>
+  {{if .Desc}}<meta name="description" content="{{.Desc}}">{{end}}
+  {{if .Keywords}}<meta name="keywords" content="{{.Keywords}}">{{end}}
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/icon?family=Material+Icons+Outlined">
+  <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+  <script defer src="https://unpkg.com/swup@4"></script>
+  <link rel="stylesheet" href="/assets/css/app.css">
+  <script defer src="/assets/js/app.js"></script>
+</head>
+<body class="min-h-screen bg-slate-100 text-slate-900">
+  <div class="border-b border-slate-200 bg-white/90 backdrop-blur">
+    <div class="mx-auto flex max-w-6xl items-center justify-between px-4 py-4 sm:px-6 lg:px-8">
+      <div>
+        <p class="text-xs font-semibold uppercase tracking-[0.28em] text-slate-500">{{.AppName}}</p>
+        <p class="mt-1 text-sm text-slate-600">{{.Tagline}}</p>
+      </div>
+      <nav class="flex items-center gap-2 text-sm font-medium text-slate-600">
+        <a href="/" class="rounded-lg px-3 py-2 transition hover:bg-slate-100 hover:text-slate-900">Home</a>
+        <a href="/contact" class="rounded-lg px-3 py-2 transition hover:bg-slate-100 hover:text-slate-900">Contact</a>
+      </nav>
+    </div>
+  </div>
+
+  <main id="swup" class="transition-fade mx-auto max-w-6xl px-4 py-8 sm:px-6 lg:px-8">
+{{end}}

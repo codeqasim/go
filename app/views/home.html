@@ -1,0 +1,16 @@
+{{define "home"}}
+{{template "header" .}}
+  <div class="rounded-xl border border-slate-200 bg-white p-8 shadow-sm">
+    <p class="text-xs font-semibold uppercase tracking-[0.2em] text-slate-500">Starter</p>
+    <h1 class="mt-3 text-3xl font-bold tracking-tight text-slate-950">Go Routes and Views</h1>
+    <p class="mt-3 max-w-2xl text-sm leading-6 text-slate-600">
+      This now  new project uses a simple Go server, route registration, and shared view partials for a clean starting point.
+    </p>
+    <div class="mt-6 flex flex-wrap gap-3">
+      <span class="rounded-lg bg-slate-900 px-4 py-2 text-sm font-semibold text-white">Tailwind CDN</span>
+      <span class="rounded-lg border border-slate-200 bg-slate-50 px-4 py-2 text-sm font-semibold text-slate-700">app/routes</span>
+      <span class="rounded-lg border border-slate-200 bg-slate-50 px-4 py-2 text-sm font-semibold text-slate-700">app/views</span>
+    </div>
+  </div>
+{{template "footer" .}}
+{{end}}

@@ -1,0 +1,106 @@
+{{define "admin_routes"}}
+{{template "header" .}}
+  <div class="grid gap-6 lg:grid-cols-[260px_1fr]">
+    <aside class="rounded-xl border border-slate-200 bg-white p-4 shadow-sm">
+      <p class="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.2em] text-slate-500"><span class="material-icons-outlined text-base">tune</span>Sidebar</p>
+      <nav class="mt-4 space-y-1">
+        <a href="/admin/dashboard" class="flex items-center gap-2 rounded-lg px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-100"><span class="material-icons-outlined text-base">dashboard</span>Dashboard</a>
+        <a href="/admin/pages" class="flex items-center gap-2 rounded-lg px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-100"><span class="material-icons-outlined text-base">description</span>Pages</a>
+        <a href="#" class="flex items-center gap-2 rounded-lg px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-100"><span class="material-icons-outlined text-base">menu</span>Menus</a>
+        <a href="/admin/routes" class="flex items-center gap-2 rounded-lg bg-slate-900 px-3 py-2 text-sm font-semibold text-white"><span class="material-icons-outlined text-base">alt_route</span>Routes</a>
+      </nav>
+      <a href="/admin/logout" class="mt-5 inline-flex items-center gap-2 rounded-lg border border-slate-200 px-3 py-2 text-sm font-semibold text-slate-700 hover:bg-slate-50"><span class="material-icons-outlined text-base">logout</span>Logout</a>
+    </aside>
+
+    <section class="space-y-6">
+      <div class="rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
+        <p class="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.2em] text-slate-500"><span class="material-icons-outlined text-base">alt_route</span>Routes</p>
+        <h1 class="mt-2 flex items-center gap-2 text-2xl font-bold tracking-tight text-slate-950"><span class="material-icons-outlined">add_road</span>Create Route</h1>
+
+        {{if .Error}}
+          <div class="mt-4 rounded-lg border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-700">{{.Error}}</div>
+        {{end}}
+        {{if .Success}}
+          <div class="mt-4 rounded-lg border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-700">{{.Success}}</div>
+        {{end}}
+
+        <form method="post" action="/admin/routes" class="mt-6 grid gap-4 md:grid-cols-3">
+          <div>
+            <label class="mb-2 block text-sm font-medium text-slate-700">Route path</label>
+            <input name="path" type="text" placeholder="/about-us" class="w-full rounded-lg border border-slate-200 bg-slate-50 px-4 py-3 text-sm outline-none focus:border-slate-900 focus:bg-white focus:ring-4 focus:ring-slate-900/5">
+          </div>
+          <div>
+            <label class="mb-2 block text-sm font-medium text-slate-700">Assign page</label>
+            <select name="page_id" class="w-full rounded-lg border border-slate-200 bg-slate-50 px-4 py-3 text-sm outline-none focus:border-slate-900 focus:bg-white focus:ring-4 focus:ring-slate-900/5">
+              <option value="">Select page</option>
+              {{range .Pages}}
+                <option value="{{.ID}}">{{.Title}} ({{.Slug}})</option>
+              {{end}}
+            </select>
+          </div>
+          <div class="flex items-end gap-3">
+            <label class="inline-flex items-center gap-2 rounded-lg border border-slate-200 bg-slate-50 px-3 py-3 text-sm text-slate-700">
+              <input type="checkbox" name="is_active" checked class="h-4 w-4 rounded border-slate-300 text-slate-900">
+              Active
+            </label>
+            <button type="submit" class="inline-flex items-center gap-2 rounded-lg bg-slate-900 px-5 py-3 text-sm font-semibold text-white hover:bg-slate-800"><span class="material-icons-outlined text-base">add_circle</span>Create</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
+        <h2 class="text-lg font-semibold text-slate-950">Existing routes</h2>
+        <div class="mt-4 overflow-x-auto">
+          <table class="min-w-full divide-y divide-slate-200 text-sm">
+            <thead class="bg-slate-50 text-slate-500">
+              <tr>
+                <th class="px-4 py-3 text-left font-medium">Path</th>
+                <th class="px-4 py-3 text-left font-medium">Page</th>
+                <th class="px-4 py-3 text-left font-medium">View</th>
+                <th class="px-4 py-3 text-left font-medium">Status</th>
+                <th class="px-4 py-3 text-left font-medium">Actions</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-200 bg-white">
+              {{range $route := .Routes}}
+                <tr>
+                  <td class="px-4 py-3 text-slate-900">{{$route.Path}}</td>
+                  <td class="px-4 py-3">
+                    <form method="post" action="/admin/routes/update" class="flex items-center gap-2">
+                      <input type="hidden" name="id" value="{{$route.ID}}">
+                      <input type="hidden" name="path" value="{{$route.Path}}">
+                      <select name="page_id" class="rounded-md border border-slate-200 bg-slate-50 px-2 py-1 text-xs">
+                        {{range $.Pages}}
+                          <option value="{{.ID}}" {{if and $route.PageID.Valid (eq .ID $route.PageID.Int64)}}selected{{end}}>{{.Title}}</option>
+                        {{end}}
+                      </select>
+                  </td>
+                  <td class="px-4 py-3 text-slate-700">{{$route.ViewName}}</td>
+                  <td class="px-4 py-3">
+                      <label class="inline-flex items-center gap-2 text-xs text-slate-700">
+                        <input type="checkbox" name="is_active" {{if $route.IsActive}}checked{{end}} class="h-4 w-4 rounded border-slate-300 text-slate-900">
+                        {{if $route.IsActive}}On{{else}}Off{{end}}
+                      </label>
+                  </td>
+                  <td class="px-4 py-3">
+                      <button type="submit" class="inline-flex items-center gap-1 rounded-md border border-slate-200 bg-slate-50 px-3 py-1 text-xs font-semibold text-slate-700 hover:bg-slate-100"><span class="material-icons-outlined text-sm">save</span>Save</button>
+                    </form>
+                    <form method="post" action="/admin/routes/delete" class="mt-2" onsubmit="return confirm('Delete this route?')">
+                      <input type="hidden" name="id" value="{{$route.ID}}">
+                      <button type="submit" class="inline-flex items-center gap-1 rounded-md border border-rose-200 bg-rose-50 px-3 py-1 text-xs font-semibold text-rose-700 hover:bg-rose-100"><span class="material-icons-outlined text-sm">delete</span>Delete</button>
+                    </form>
+                  </td>
+                </tr>
+              {{else}}
+                <tr>
+                  <td colspan="5" class="px-4 py-4 text-slate-500">No routes yet.</td>
+                </tr>
+              {{end}}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </div>
+{{template "footer" .}}
+{{end}}
