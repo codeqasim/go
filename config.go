@@ -7,7 +7,7 @@ var appConfig = routes.AppSettings{
 	Name:         "Go Panel",
 	Version:      "1.0.0",
 	Tagline:      "Routes and views starter",
-	BaseURL:      "http://localhost:8080",
+	BaseURL:      "http://localhost:8081",
 	DatabasePath: "app/db/app.db",
 	Environment:  "development",
 	SupportEmail: "support@example.com",
